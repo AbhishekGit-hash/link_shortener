@@ -82,7 +82,7 @@ export default function Home() {
               to manage.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <SignUpButton>
+              <SignUpButton mode="modal">
                 <Button size="lg" className="rounded-full px-6">
                   Get started for free
                   <ArrowRight aria-hidden="true" data-icon="inline-end" />
@@ -299,7 +299,7 @@ export default function Home() {
               Ready to make links a little lighter?
             </h2>
           </div>
-          <SignUpButton>
+          <SignUpButton mode="modal">
             <Button
               size="lg"
               variant="secondary"

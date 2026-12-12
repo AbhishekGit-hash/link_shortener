@@ -1,10 +1,18 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ClerkProvider, Show, SignInButton, SignUpButton, UserButton } from '@clerk/nextjs'
+import {
+  ClerkProvider,
+  Show,
+  SignInButton,
+  SignUpButton,
+  UserButton,
+} from '@clerk/nextjs'
 import { Link2 } from 'lucide-react'
 import { Geist, Geist_Mono } from 'next/font/google'
+import Script from 'next/script'
 import { Suspense } from 'react'
 import { Button } from '@/components/ui/button'
+import { ThemeToggle } from '@/components/theme-toggle'
 import './globals.css'
 
 const geistSans = Geist({
@@ -29,8 +37,15 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
       <body className="min-h-full flex flex-col">
+        <Script id="theme-init" strategy="beforeInteractive">
+          {`if (localStorage.getItem('linknest-theme') === 'dark') document.documentElement.classList.add('dark')`}
+        </Script>
         <ClerkProvider>
           <header
             id="top"
@@ -64,14 +79,15 @@ export default function RootLayout({
                 </a>
               </nav>
               <div className="flex items-center gap-2">
+                <ThemeToggle />
                 <Suspense fallback={<div className="h-9 w-28" aria-hidden="true" />}>
                   <Show when="signed-out">
-                    <SignInButton>
+                    <SignInButton mode="modal">
                       <Button variant="ghost" size="sm">
                         Log in
                       </Button>
                     </SignInButton>
-                    <SignUpButton>
+                    <SignUpButton mode="modal">
                       <Button size="sm" className="rounded-full px-4">
                         Get started
                       </Button>
