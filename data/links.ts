@@ -24,6 +24,18 @@ export async function isShortCodeInUse(
   return existingLink !== undefined && existingLink.id !== excludingLinkId;
 }
 
+export async function getOriginalUrlByShortCode(
+  shortCode: string,
+): Promise<string | undefined> {
+  const [link] = await getDb()
+    .select({ originalUrl: linksTable.originalUrl })
+    .from(linksTable)
+    .where(eq(linksTable.shortCode, shortCode))
+    .limit(1);
+
+  return link?.originalUrl;
+}
+
 export async function getLinkByIdForUser(
   id: number,
   userId: string,
