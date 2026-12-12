@@ -11,7 +11,7 @@ import { Link2 } from 'lucide-react'
 import { Geist, Geist_Mono } from 'next/font/google'
 import Script from 'next/script'
 import { Suspense } from 'react'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { ThemeToggle } from '@/components/theme-toggle'
 import './globals.css'
 
@@ -94,6 +94,15 @@ export default function RootLayout({
                     </SignUpButton>
                   </Show>
                   <Show when="signed-in">
+                    <Link
+                      href="/dashboard"
+                      className={buttonVariants({
+                        variant: 'ghost',
+                        size: 'sm',
+                      })}
+                    >
+                      Dashboard
+                    </Link>
                     <UserButton />
                   </Show>
                 </Suspense>
