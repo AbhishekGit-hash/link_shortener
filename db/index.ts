@@ -1,5 +1,17 @@
 import { drizzle } from 'drizzle-orm/neon-http';
 
-const db = drizzle(process.env.DATABASE_URL!);
+function createDb() {
+  const connectionString = process.env.DATABASE_URL;
+  if (!connectionString) {
+    throw new Error('DATABASE_URL must be configured before querying the database.');
+  }
 
-export { db };
+  return drizzle(connectionString);
+}
+
+let db: ReturnType<typeof createDb> | undefined;
+
+export function getDb() {
+  db ??= createDb();
+  return db;
+}
